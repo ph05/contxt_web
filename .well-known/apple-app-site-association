@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["23ZXUY42L5.app.contxt.app"],
+        "components": [
+          { "/": "/refer/*" },
+          { "/": "/post/*" },
+          { "/": "/user/*" },
+          { "/": "/question/*" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["23ZXUY42L5.app.contxt.app"]
+  }
+}

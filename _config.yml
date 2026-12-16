@@ -1,0 +1,8 @@
+# GitHub Pages builds this folder with Jekyll. Publish the association file's folder, which Jekyll
+# would skip for its leading dot, and keep the README and the local server off the site. Every page
+# here has no front matter, so Jekyll copies it as it is.
+include:
+  - .well-known
+exclude:
+  - README.md
+  - serve.py

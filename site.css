@@ -1,0 +1,188 @@
+/* The Contxt Design System's tokens.
+   Newsreader for what a person reads at length, Jost for what the system says. */
+@font-face{font-family:Jost;src:url(/fonts/Jost-VariableFont.woff) format("woff"),url(/fonts/Jost-VariableFont.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/Newsreader-VariableFont.woff) format("woff"),url(/fonts/Newsreader-VariableFont.ttf) format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/Newsreader-Italic-VariableFont.woff) format("woff"),url(/fonts/Newsreader-Italic-VariableFont.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --paper:#F6F2EB;--paper-2:#EEE8DD;--surface:#FFFFFF;
+  --ink:#17140F;--ink-2:#4F4942;--ink-3:#8A8278;--rule:#DDD5C9;--rule-2:#CFC6B8;
+  --violet:#5B47E0;--violet-ink:#3B2BA8;
+  --font-ui:Jost,system-ui,sans-serif;--font-text:Newsreader,Georgia,serif;
+  --on-violet:#FFFFFF;--nav:rgba(246,242,235,.9);
+  /* The footer is the kit's, Paper on Ink. In Night it is Night's Paper 2, a band below the page. */
+  --foot:#17140F;--foot-text:#CFC6B8;--foot-mark:#F6F2EB;
+  /* An initial on a person's dot is Paper in both themes, as the kit's Avatar draws it. Your initial in the
+     ring's middle is Paper too, as the kit's Ring draws it; in Night it is Ink on Violet, as the app's onViolet. */
+  --initial:#F6F2EB;--me:#F6F2EB;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17140F;--paper-2:#221E18;--surface:#1E1A14;
+  --ink:#F6F2EB;--ink-2:#CFC6B8;--rule:#2E2922;--rule-2:#3A342C;
+  --violet:#7D6CF2;--violet-ink:#5B47E0;
+  --on-violet:#17140F;--nav:rgba(23,20,15,.9);--foot:#221E18;--me:#17140F;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+main{flex:1}
+a{color:var(--violet);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--font-text);font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+/* The kit's Headline: every h1, and the ring's heading, with the Violet dot. */
+h1,.twenty h2{line-height:1.05;letter-spacing:-.015em;text-wrap:pretty}
+@media (max-width:191px){p,li{-webkit-hyphens:auto;hyphens:auto}}
+/* Side padding clears the notch or the Dynamic Island on a phone in landscape (the pages ask for the whole
+   screen with viewport-fit=cover, so the header and footer run edge to edge). */
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.wordmark{font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1;white-space:nowrap;display:inline-block;text-decoration:none;font-size:24px}
+.wordmark .o{display:inline-block;width:.54em;height:.54em;border-radius:50%;background:var(--violet);margin:0 .03em;vertical-align:-.02em}
+.hd{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:var(--violet);margin-left:.08em}
+/* A headline's last word and its dot break as one: a line never starts with the dot. */
+.nw{white-space:nowrap}
+.grid-paper{background-image:radial-gradient(var(--rule-2) 1px,transparent 1.3px);background-size:20px 20px;background-position:10px 10px}
+
+.nav{border-bottom:1px solid var(--rule)}
+/* The wordmark is a 44 px tap target, as the header's links are, without moving it. */
+.nav .wordmark{padding:10px 0;margin:-10px 0}
+.nav .wrap{min-height:60px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav nav a{color:var(--ink-2);font-size:14px;font-weight:500;text-decoration:none;padding:12px 8px}
+/* The last link's words end on the column's edge, as the wordmark starts on it: the padding is only a finger's.
+   From 360 px the words are the kit's 28 apart. */
+@media (min-width:300px){.nav nav{margin-right:-8px}}
+@media (min-width:360px){.nav nav{gap:12px}}
+.nav nav a:hover{color:var(--ink)}
+/* The kit's header stays at the top, frosted over the page, where the window has room for it (not in a
+   phone's landscape, where it would take a fifth of the height); a link to a heading lands below it. */
+@media (min-width:300px) and (min-height:500px){
+  html{scroll-padding-top:76px}
+  .nav{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
+/* Too narrow for one row: the links take a row of their own under the wordmark, all three in it, and stack when that row can't hold them. */
+@media (max-width:299px){.nav .wrap{padding-top:12px}.nav nav{flex-basis:100%;gap:0 12px}.nav nav a{padding:12px 0}}
+@media (max-width:191px){.nav nav{flex-direction:column}.nav nav a{padding:8px 0}}
+
+/* The kit's footer: the wordmark in Paper on Ink, the legal pages by their full names, and the company. On a
+   wide screen the wordmark and the company share the first row and the links take the second. */
+.foot{background:var(--foot);color:var(--foot-text)}
+.foot .wrap{padding-top:40px;padding-bottom:48px;display:grid;gap:16px 32px;align-items:center;font-size:13px}
+.foot .wordmark{font-size:22px;color:var(--foot-mark)}
+.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 16px;margin:-12px 0}
+@media (min-width:480px){.foot nav{display:flex;flex-wrap:wrap}}
+@media (min-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr) auto}.foot nav{grid-column:1/-1;grid-row:2;column-gap:24px}}
+@media (max-width:191px){.foot nav{grid-template-columns:minmax(0,max-content)}}
+.foot nav a{color:var(--foot-text);text-decoration:none;padding:12px 0;line-height:20px;display:inline-block}
+.foot nav a:hover{color:var(--foot-mark)}
+
+/* Legal and support: one reading column. */
+.doc{max-width:680px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.doc h1{font-size:clamp(min(28px,14vw),12.5vw,40px)}
+.doc .meta{margin:12px 0 0;font-size:13px;color:var(--ink-2)}
+.doc h2{font-size:min(24px,14vw);margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--rule)}
+.doc p,.doc li{font-family:var(--font-text);font-size:17px;line-height:1.5;color:var(--ink-2)}
+.doc p{margin:0 0 12px}
+.doc ul{margin:0 0 12px;padding-left:20px}
+.doc li{margin-bottom:8px}
+.doc li::marker{color:var(--violet)}
+.doc strong{font-weight:500;color:var(--ink)}
+.contact{padding:16px;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px}
+.doc .contact{margin-top:24px}
+
+/* A deep link page. */
+.link-page{padding:64px max(16px,env(safe-area-inset-right)) 72px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--rule)}
+.link-page>div{max-width:560px;margin:0 auto}
+.link-page h1{font-size:min(40px,15vw);margin-bottom:16px}
+.link-page p{font-family:var(--font-text);font-size:19px;line-height:1.45;color:var(--ink-2);margin:0 0 12px}
+.link-page ol{font-family:var(--font-text);font-size:19px;line-height:1.45;color:var(--ink-2);margin:0 0 16px;padding-left:24px}
+.link-page li{margin-bottom:8px}
+.link-page li::marker{font-family:var(--font-ui);font-size:15px;color:var(--ink)}
+/* A 44 px tap target on every line of a link that wraps: the padding is cloned onto each line's piece, and an inline box's block padding and margin don't move the line. */
+.link-page a{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-block:13px;margin-block:-13px}
+/* The focus ring stays on the words: a link focused from the keyboard drops the padding, which only a finger needs, and moves what follows 3 px aside, so the ring (1 px off, 2 px wide) clears a trailing period. */
+.link-page a:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:3px;padding-block:0;margin-block:0;margin-inline-end:3px}
+/* The kit's primary button: a pill of Violet, 44 px tall, its words in Jost. A label too long for one line
+   wraps inside it, and the pill grows. */
+a.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:10px 20px;border-radius:999px;background:var(--violet);color:var(--on-violet);font-family:var(--font-ui);font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;text-align:center}
+a.button:hover{background:var(--violet-ink);color:#FFFFFF}
+a.button:focus-visible{outline:2px solid var(--violet);outline-offset:2px;padding:10px 20px;margin:0;border-radius:999px}
+/* While link.js swaps the 404 page's words for a shared link's page, the words it replaces don't flash. */
+.link-route main{visibility:hidden}
+
+/* Landing. */
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:56px;padding-bottom:64px}
+.hero .big{font-size:clamp(min(48px,30vw),22vw,132px);margin-left:-4px}
+.hero h1{font-size:clamp(min(40px,22vw),8vw,56px);margin:28px 0}
+.lead{font-family:var(--font-text);font-size:19px;line-height:1.45;color:var(--ink-2);max-width:420px;margin:0}
+/* Where the app stands, in the kit's UI voice, sentence case; while the test is open, the kit's button to /beta. */
+.soon{margin:28px 0 0;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink)}
+@media (min-width:760px){
+  .wrap{padding:0 max(40px,env(safe-area-inset-right)) 0 max(40px,env(safe-area-inset-left))}
+  .hero .wrap{padding-top:72px;padding-bottom:96px}
+}
+
+/* The hero's ledger and the ring (kit: ui_kits/web). */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.ledger{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:20px 16px 4px;min-width:0}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.lhead span{font-family:var(--font-text);font-weight:500;font-size:24px}
+/* The kit's ledger: the rail runs through the day labels and stops at the last dot; a day label and an entry's
+   rule start at the words, past the rail. */
+.day{position:relative;margin:0;padding:0 0 10px 36px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.day::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:var(--rule)}
+.ledger article{position:relative;padding:0 0 22px 36px;margin:0 0 18px}
+.ledger article.last{margin-bottom:0}
+.ledger article::after{content:"";position:absolute;left:36px;right:0;bottom:0;height:1px;background:var(--rule)}
+.ledger article.last::after{content:none}
+.ledger article::before{content:"";position:absolute;left:12px;top:0;bottom:-19px;width:1px;background:var(--rule)}
+.ledger article.last::before{bottom:auto;height:3px}
+.pin{position:absolute;left:7.5px;top:3px;width:10px;height:10px;border-radius:50%;z-index:1}
+.emeta{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 8px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.emeta b{font-weight:500;color:var(--ink)}
+.tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.tag.ask{color:var(--violet)}
+/* The kit's glyphs: a tag's at 13 px, an entry's actions at 18. */
+.g{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ledger h2{font-size:min(22px,16vw);line-height:1.15}
+.ledger article p:not(.emeta){font-family:var(--font-text);font-size:15px;line-height:1.5;color:var(--ink-2);margin:8px 0 0}
+.ledger article p.thought{display:flex;gap:8px;font-style:italic;font-size:21px;line-height:1.3;color:var(--ink)}
+.q{flex:none;font-style:normal;font-weight:500;font-size:36px;line-height:.8;margin-top:3px}
+/* A sample is a picture of the app: its answer button and its actions are drawn, and nothing here can be pressed. */
+.answers{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.ans{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;font-weight:500;color:var(--ink)}
+.avs{display:inline-flex;margin-right:-4px;padding-left:7px}
+.avs i{width:22px;height:22px;border-radius:50%;border:2px solid var(--paper);margin-left:-7px}
+.acts{display:flex;align-items:center;gap:4px;margin:8px 0 0 -6px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.acts span{display:inline-flex;align-items:center;padding-right:6px}
+.a{width:18px;height:18px;margin:7px 6px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-3)}
+.acts span .a{margin-right:5px}
+.a.on{color:var(--violet);fill:var(--violet)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rating{display:inline-flex;gap:5px;margin-left:10px;vertical-align:.08em}
+.rating i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;display:block}
+.rating i.on{background:currentColor}
+/* The four people's voices (the kit's PEOPLE): Marcus, Rae, Jules and Kwame. */
+.b1{background:#C2603E}.v1{color:#C2603E}.b4{background:#3C7D5F}.v4{color:#3C7D5F}.b6{background:#4C6FA6}.v6{color:#4C6FA6}.b8{background:#9B4A6B}
+.twenty .wrap{padding-top:56px;padding-bottom:64px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.twenty h2{margin-top:20px}
+.twenty .lead{max-width:520px}
+@media (min-width:760px){.twenty .wrap{padding-top:96px;padding-bottom:112px}}
+.twenty h2{font-size:clamp(min(40px,22vw),8vw,56px)}
+.ring{width:100%;max-width:520px;height:auto}
+.ring .you{fill:var(--violet)}
+.ring text{font-family:var(--font-ui);font-weight:500;font-size:20px;fill:var(--initial);text-anchor:middle}
+.ring .me{font-size:37px;fill:var(--me)}
+.ring .open{fill:none;stroke:var(--ink-3);stroke-width:1.5}
+.foot{margin-top:0}
+.doc{padding-bottom:64px}
+/* Under 240 px (a phone at 160% zoom and more), the rail takes 12 px less than the kit's, so a title's
+   longest word keeps its line. */
+@media (max-width:239px){.day,.ledger article{padding-left:24px}.ledger article::after{left:24px}
+  .day::before,.ledger article::before{left:4px}.pin{left:-.5px}}
+/* At 250 and 300% zoom the sample circle draws smaller, as it is, rather than break its words. */
+@media (max-width:191px){.ledger{zoom:.7}}
+@media (max-width:148px){.ledger{zoom:.5}}
+/* Side by side, the sample circle's top edge meets the top of the wordmark's letters, not its line box: at 132 px
+   (the size from 900 up) Jost's ink starts 30 px below the box. */
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}.ledger{padding:28px 32px 8px;margin-top:30px}}

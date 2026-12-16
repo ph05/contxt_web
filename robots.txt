@@ -89,6 +89,6 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# Block everything else by default, allow known search engines above
+# Every other crawler may fetch everything except /ai-training
 User-agent: *
 Disallow: /ai-training
